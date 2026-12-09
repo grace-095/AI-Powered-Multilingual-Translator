@@ -79,6 +79,7 @@ Edge TTS converts translated text into spoken MP3 audio using neural voices for 
 multilingual_translator/
 │
 ├── app.py
+├── packages.txt
 ├── readme.md
 ├── requirements.txt
 └── venv/

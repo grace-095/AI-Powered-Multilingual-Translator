@@ -249,7 +249,7 @@ def load_translation_model():
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
-    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
+    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME, low_cpu_mem_usage=True)
 
     model.eval()
 
@@ -652,13 +652,9 @@ st.write("")
 
 try:
 
-    with st.spinner("Loading AI models. Please wait..."):
+    with st.spinner("Loading translation model. Please wait..."):
 
         tokenizer, translation_model = load_translation_model()
-
-        whisper_model = load_whisper_model(
-            st.session_state.whisper_model_choice
-        )
 
 except Exception as error:
 
