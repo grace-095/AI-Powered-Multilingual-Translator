@@ -37,83 +37,129 @@ html, body, [class*="css"] {
 
 .block-container {
     max-width: 1180px;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 1.75rem;
+    padding-bottom: 2.25rem;
 }
 
 .hero {
-    background: linear-gradient(120deg, #102A43, #1D4E89);
-    padding: 2rem 2.2rem;
+    background: linear-gradient(125deg, #0F2942 0%, #1D4E89 65%, #2563EB 100%);
+    padding: 1.85rem 2.2rem;
     border-radius: 18px;
     color: white;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 10px 28px rgba(16, 42, 67, 0.14);
 }
 
 .hero h1 {
     color: white;
-    font-size: 2.15rem;
+    font-size: 2.05rem;
     font-weight: 800;
-    margin-bottom: .45rem;
+    margin-bottom: .4rem;
+    letter-spacing: -0.02em;
 }
 
 .hero p {
-    color: #DCE8F5;
-    font-size: 1rem;
+    color: #E2EEFA;
+    font-size: .98rem;
+    margin-bottom: 0;
 }
 
 .section-label {
     color: #1D4E89;
-    font-size: .78rem;
+    font-size: .75rem;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
 }
 
 .section-title {
-    color: #17243A;
+    color: #102A43;
     font-size: 1.35rem;
     font-weight: 750;
+    margin-top: .15rem;
 }
 
 .muted {
-    color: #62748A;
+    color: #52657A;
     font-size: .92rem;
 }
 
-.info-card {
-    background: white;
-    border: 1px solid #E4EAF2;
-    border-radius: 14px;
-    padding: 1rem 1.1rem;
-    min-height: 105px;
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: #102A43;
+    margin-bottom: .2rem;
 }
 
-.info-card .number {
-    font-size: 1.45rem;
-    font-weight: 800;
+.card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8F0FA;
     color: #1D4E89;
-}
-
-.info-card .label {
-    color: #52657A;
-    font-size: .83rem;
+    font-size: .78rem;
+    font-weight: 800;
+    padding: .24rem .55rem;
+    border-radius: 8px;
+    letter-spacing: .5px;
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: white;
-    border: 1px solid #E4EAF2;
+    background: #FFFFFF;
+    border: 1px solid #DCE5F0;
     border-radius: 16px;
-    padding: 1.05rem 1.1rem;
+    padding: 1.2rem 1.25rem;
+    box-shadow: 0 4px 18px rgba(16, 42, 67, 0.05);
+}
+
+/* Ensure crisp dark labels and light inputs even if browser defaults to dark mode */
+label,
+[data-testid="stWidgetLabel"] p,
+[data-testid="stMarkdownContainer"] p,
+.stRadio div[role="radiogroup"] label p {
+    color: #1E293B !important;
+}
+
+.hero h1,
+.hero p {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #52657A !important;
+}
+
+[data-baseweb="select"] > div,
+textarea,
+input[type="text"] {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+    border-radius: 10px !important;
+}
+
+[data-baseweb="select"] span,
+[data-baseweb="select"] div {
+    color: #0F172A !important;
+}
+
+textarea::placeholder {
+    color: #64748B !important;
 }
 
 .result-label {
     color: #1D4E89;
     font-weight: 700;
     font-size: .9rem;
-    margin-bottom: .4rem;
+    margin-top: .5rem;
+    margin-bottom: .35rem;
 }
 
 .footer {
-    color: #718096;
+    color: #64748B;
     text-align: center;
     font-size: .8rem;
     padding: 1.2rem 0 .4rem;
@@ -121,16 +167,21 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 .stButton > button {
     background: #1D4E89;
-    color: white;
+    color: #FFFFFF !important;
     border: 0;
-    border-radius: 9px;
-    min-height: 2.65rem;
+    border-radius: 10px;
+    min-height: 2.75rem;
     font-weight: 650;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.stButton > button p {
+    color: #FFFFFF !important;
 }
 
 .stButton > button:hover {
     background: #163D6B;
-    color: white;
+    color: #FFFFFF !important;
     border: 0;
 }
 </style>
@@ -679,25 +730,32 @@ with text_col:
 
     with st.container(border=True):
 
-        st.markdown("### 01  Text Translation")
+        st.markdown(
+            '<div class="card-header"><span class="card-badge">01</span>Text Translation</div>',
+            unsafe_allow_html=True
+        )
 
         st.caption(
             "Enter text and translate it into your selected language."
         )
 
-        source_language = st.selectbox(
-            "Input language",
-            list(LANGUAGE_CODES.keys()),
-            index=0,
-            key="text_source"
-        )
+        text_lang_col1, text_lang_col2 = st.columns(2)
 
-        target_language = st.selectbox(
-            "Output language",
-            list(LANGUAGE_CODES.keys()),
-            index=1,
-            key="text_target"
-        )
+        with text_lang_col1:
+            source_language = st.selectbox(
+                "Input language",
+                list(LANGUAGE_CODES.keys()),
+                index=0,
+                key="text_source"
+            )
+
+        with text_lang_col2:
+            target_language = st.selectbox(
+                "Output language",
+                list(LANGUAGE_CODES.keys()),
+                index=1,
+                key="text_target"
+            )
 
         input_text = st.text_area(
             "Text to translate",
@@ -810,25 +868,32 @@ with voice_col:
 
     with st.container(border=True):
 
-        st.markdown("### 02  Voice Translation")
+        st.markdown(
+            '<div class="card-header"><span class="card-badge">02</span>Voice Translation</div>',
+            unsafe_allow_html=True
+        )
 
         st.caption(
             "Record or upload speech, recognize it accurately with Whisper, and translate it."
         )
 
-        voice_source = st.selectbox(
-            "Spoken language",
-            ["Auto-Detect"] + list(LANGUAGE_CODES.keys()),
-            index=0,
-            key="voice_source"
-        )
+        voice_lang_col1, voice_lang_col2 = st.columns(2)
 
-        voice_target = st.selectbox(
-            "Translate voice into",
-            list(LANGUAGE_CODES.keys()),
-            index=1,
-            key="voice_target"
-        )
+        with voice_lang_col1:
+            voice_source = st.selectbox(
+                "Spoken language",
+                ["Auto-Detect"] + list(LANGUAGE_CODES.keys()),
+                index=0,
+                key="voice_source"
+            )
+
+        with voice_lang_col2:
+            voice_target = st.selectbox(
+                "Translate voice into",
+                list(LANGUAGE_CODES.keys()),
+                index=1,
+                key="voice_target"
+            )
 
         whisper_model_choice = st.selectbox(
             "Speech recognition model",
