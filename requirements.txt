@@ -1,0 +1,9 @@
+streamlit
+transformers
+torch
+sentencepiece
+soundfile
+accelerate
+openai-whisper
+edge-tts
+numpy
